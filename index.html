@@ -16,6 +16,23 @@
             touch-action: manipulation;
         }
 
+        /* --- Floating Background Hearts --- */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 46, 140, 0.2); /* Very subtle/see-through */
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
         /* --- Landing Page --- */
         #landing-page {
             position: fixed;
@@ -100,9 +117,9 @@
             white-space: normal; 
             max-width: 250px;
             text-shadow: 0 0 10px rgba(255, 46, 140, 0.5);
-            background: rgba(0, 0, 0, 0.4); 
-            padding: 5px;
-            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.6); 
+            padding: 8px;
+            border-radius: 8px;
         }
 
         .falling-item img {
@@ -174,7 +191,23 @@
             "https://i.postimg.cc/g0yPqvtk/shy-cat.jpg"
         ];
 
-        // 1. "No" Button Escape Logic
+        // Background floating heart logic
+        function spawnBgHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + "vw";
+            const duration = 6 + Math.random() * 6;
+            heart.style.animationDuration = duration + "s";
+            heart.style.fontSize = (10 + Math.random() * 20) + "px";
+            
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        // Keep background hearts going even on landing page
+        setInterval(spawnBgHeart, 300);
+
         function moveNo() {
             const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
             const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
@@ -189,7 +222,6 @@
             moveNo();
         });
 
-        // 2. Transition Logic
         yesBtn.addEventListener('click', () => {
             music.volume = 0.6;
             music.play().catch(e => console.log("Audio play blocked"));
@@ -201,7 +233,6 @@
             }, 500);
         });
 
-        // 3. Falling Animation Logic
         function spawnItem() {
             const item = document.createElement('div');
             item.className = 'falling-item';
@@ -226,7 +257,7 @@
         }
 
         function startHearts() {
-            setInterval(spawnItem, 500);
+            setInterval(spawnItem, 600);
         }
     </script>
 </body>
