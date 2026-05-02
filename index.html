@@ -97,17 +97,17 @@
             font-size: 20px;
             font-weight: 800;
             text-align: center;
-            white-space: normal; /* Changed to allow longer text to wrap if needed */
+            white-space: normal; 
             max-width: 250px;
             text-shadow: 0 0 10px rgba(255, 46, 140, 0.5);
-            background: rgba(0, 0, 0, 0.4); /* Subtle background to make text pop over images */
+            background: rgba(0, 0, 0, 0.4); 
             padding: 5px;
             border-radius: 5px;
         }
 
         .falling-item img {
             width: 120px;
-            height: auto; /* Maintains aspect ratio for your new photos */
+            height: auto; 
             max-height: 160px;
             object-fit: cover;
             border-radius: 10px;
@@ -167,8 +167,11 @@
         const imageUrls = [
             "https://i.postimg.cc/v8CNPWzN/image.jpg",
             "https://i.postimg.cc/rpg1vkL1/Cutesy-cat.jpg",
-            "https://i.postimg.cc/D0LTby7x/me-and-my-bae.jpg",
-            "https://i.postimg.cc/dtcvcd97/my-bae-pullin-mee.jpg"
+            "https://i.postimg.cc/QMgrkpYr/Gatito-con-un-corazon-).jpg",
+            "https://i.postimg.cc/HL0C4Qvm/HAPPY-BIRTHDAY.jpg",
+            "https://i.postimg.cc/6QVNLdbX/ik-I-m-not-the-OG-but-I-had-too-)-(-).jpg",
+            "https://i.postimg.cc/XvK0cw14/my-birthday-is-in-Tuesday.jpg",
+            "https://i.postimg.cc/g0yPqvtk/shy-cat.jpg"
         ];
 
         // 1. "No" Button Escape Logic
@@ -203,7 +206,7 @@
             const item = document.createElement('div');
             item.className = 'falling-item';
             const xPos = Math.random() * (window.innerWidth - 150);
-            const duration = 4 + Math.random() * 4; // Slightly slower for readability
+            const duration = 4 + Math.random() * 4; 
 
             item.style.left = xPos + "px";
             item.style.animationDuration = duration + "s";
@@ -211,7 +214,6 @@
             const rand = Math.random();
             let content = `<span>${messages[Math.floor(Math.random() * messages.length)]}</span>`;
             
-            // Increased image frequency slightly so the new photos show up often
             if (rand > 0.5) {
                 const img = imageUrls[Math.floor(Math.random() * imageUrls.length)];
                 content += `<img src="${img}">`;
@@ -224,7 +226,7 @@
         }
 
         function startHearts() {
-            setInterval(spawnItem, 500); // Adjusted timing for better flow
+            setInterval(spawnItem, 500);
         }
     </script>
 </body>
